@@ -30,8 +30,7 @@ OnlineBookstoreApp/
 ├── orders.py
 ├── requirements.txt
 ├── .env.example
-├── .gitignore
-└── screenshots/
+└── .gitignore
 ```
 
 ## Requirements
