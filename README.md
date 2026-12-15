@@ -97,9 +97,6 @@ The application reads these environment variables through `python-dotenv`:
 
 Each user must configure their own MySQL connection. The MySQL server must be running and accessible from the computer running the application.
 
-## Screenshots
-
-Application screenshots will be added to the `screenshots/` folder.
 
 ## Author
 
