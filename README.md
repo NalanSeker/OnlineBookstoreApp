@@ -1,23 +1,23 @@
 # Online Bookstore Management System
 
-A desktop application for managing an online bookstore database. The application is built with **Python**, **Tkinter**, and **MySQL**.
+A Python desktop application for managing an online bookstore database. It uses **Tkinter** for the graphical user interface and **MySQL** for data storage.
 
 ## Features
 
 - **Dashboard:** Displays live totals for books, customers, orders, and pending orders.
-- **Books:** Browse and search book records, and add or update book information.
-- **Customers:** Browse and search customer records, and add or update customer information.
+- **Books:** Browse and search book records; add and update book information.
+- **Customers:** Browse and search customer records; add and update customer information.
 - **Orders:** Browse and search orders, view order details, and update order statuses.
 
-> Note: The application requires an existing MySQL database. The database schema and sample data must be created before launching the application.
+> The application requires an existing MySQL database with the schema expected by the application. Book deletion is not currently implemented.
 
 ## Technologies
 
 - Python 3
-- Tkinter (Python desktop GUI)
+- Tkinter
 - MySQL
-- mysql-connector-python
-- python-dotenv
+- `mysql-connector-python`
+- `python-dotenv`
 
 ## Project Structure
 
@@ -30,14 +30,15 @@ OnlineBookstoreApp/
 ├── orders.py
 ├── requirements.txt
 ├── .env.example
-└── .gitignore
+├── .gitignore
+└── screenshots/
 ```
 
 ## Requirements
 
-- Python 3 installed
-- MySQL Server running
-- The `OnlineBookstoreDB` database created with the tables expected by the application
+- Python 3
+- MySQL Server
+- The `OnlineBookstoreDB` database and its required tables
 
 ## Setup
 
@@ -48,7 +49,7 @@ OnlineBookstoreApp/
    cd OnlineBookstoreApp
    ```
 
-2. (Recommended) Create and activate a virtual environment:
+2. (Recommended) Create and activate a virtual environment.
 
    **Windows**
    ```bash
@@ -62,13 +63,13 @@ OnlineBookstoreApp/
    source .venv/bin/activate
    ```
 
-3. Install the Python dependencies:
+3. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. Create a local file named `.env` in the project root, using the following template:
+4. Create a local `.env` file in the project root. You can copy the variable names from `.env.example` and enter your own MySQL credentials:
 
    ```env
    DB_HOST=localhost
@@ -77,9 +78,9 @@ OnlineBookstoreApp/
    DB_NAME=OnlineBookstoreDB
    ```
 
-   Replace the example values with your own MySQL connection details. **Never commit your real `.env` file or database password to GitHub.**
+   **Never upload your real `.env` file or database password to GitHub.**
 
-5. Make sure the MySQL database and its tables are already created, then run:
+5. Create/import the database and its tables in MySQL, then run:
 
    ```bash
    python main.py
@@ -87,21 +88,18 @@ OnlineBookstoreApp/
 
 ## Database Configuration
 
-The application reads the MySQL connection settings from environment variables:
+The application reads these environment variables through `python-dotenv`:
 
 - `DB_HOST`
 - `DB_USER`
 - `DB_PASSWORD`
 - `DB_NAME`
 
-These values are loaded by `database.py` using `python-dotenv`.
+Each user must configure their own MySQL connection. The MySQL server must be running and accessible from the computer running the application.
 
-## Notes
+## Screenshots
 
-- Each user must configure their own local MySQL connection.
-- The database must be reachable from the computer running the application.
-- The `.env` file is intentionally excluded from version control.
-- The SQL database setup script should be imported into MySQL before running the application.
+Application screenshots will be added to the `screenshots/` folder.
 
 ## Author
 
